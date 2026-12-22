@@ -84,7 +84,6 @@ You need Node.js 20 or newer and MongoDB running locally, or a MongoDB Atlas con
 
    ```bash
    npm install
-   npm run install:all
    ```
 
 2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` and a long, private `JWT_SECRET`.
@@ -148,6 +147,8 @@ server/src/          Express app, MongoDB models, auth, GST, employee, and task 
 server/test/         Backend API tests
 docs/GST_INTEGRATION.md  GST portal request flow and error handling
 ```
+
+The root `package.json` manages `client` and `server` as npm workspaces. Run install, development, build, test, and seed commands from the project root.
 
 ## Notes
 
