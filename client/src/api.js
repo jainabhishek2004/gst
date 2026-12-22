@@ -1,4 +1,5 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+// Use same-origin API requests so auth cookies survive the Vercel frontend proxy.
+const API_BASE = '';
 
 export class ApiError extends Error {
   constructor(status, message, code, details) {

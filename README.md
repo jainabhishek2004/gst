@@ -42,7 +42,7 @@ Demo password: `Password123`. The seed command prints the demo account emails.
 
 ## Deploy
 
-Deploy `client` and `server` as separate Vercel projects. Set `VITE_API_URL` on the client to the backend URL. Set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` on the server. For the CAPTCHA and GST lookup flow, see [GST integration notes](docs/GST_INTEGRATION.md).
+Deploy `client` and `server` as separate Vercel projects. The client forwards `/api` requests to the backend through a same-origin Vercel rewrite, so it does not need `VITE_API_URL`. On the backend, set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` to the deployed frontend URL. For the CAPTCHA and GST lookup flow, see [GST integration notes](docs/GST_INTEGRATION.md).
 
 ## Useful commands
 
