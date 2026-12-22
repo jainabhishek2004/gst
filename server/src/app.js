@@ -104,7 +104,7 @@ export function createApp({ gst = defaultGst } = {}) {
     const status = Number.isInteger(err?.status) ? err.status : 500;
     const code = err?.code || (status >= 500 ? 'server_error' : 'error');
     const message =
-      status >= 500 && isProd
+      status >= 500 && isProd && !(err instanceof HttpError)
         ? 'Something went wrong on the server. Please try again.'
         : err?.message || 'Something went wrong.';
     if (status >= 500 && !isTest) {
