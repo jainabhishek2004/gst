@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from 'mongoose';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -115,4 +116,27 @@ export function createApp({ gst = defaultGst } = {}) {
   });
 
   return app;
+}
+
+let databaseConnection;
+
+async function connectDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI must be set before the API can handle requests.');
+  }
+  if (!databaseConnection) {
+    databaseConnection = mongoose.connect(process.env.MONGODB_URI).catch((error) => {
+      databaseConnection = undefined;
+      throw error;
+    });
+  }
+  await databaseConnection;
+}
+
+const vercelApp = createApp();
+
+export default async function handler(req, res) {
+  await connectDatabase();
+  return vercelApp(req, res);
 }
