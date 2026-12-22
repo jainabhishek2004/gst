@@ -7,7 +7,7 @@ import { AuthShell } from '../components/AuthShell';
 import { Alert, Spinner } from '../components/UI';
 
 export function SignupPage() {
-  const { refresh } = useAuth();
+  const { setUser } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -24,11 +24,11 @@ export function SignupPage() {
     }
     setSubmitting(true);
     try {
-      await api('/api/auth/signup', {
+      const data = await api('/api/auth/signup', {
         method: 'POST',
         body: { name: name.trim(), email: email.trim(), password },
       });
-      await refresh();
+      setUser(data.user);
       navigate('/register-company', { replace: true });
     } catch (err) {
       setError(err.message);
